@@ -13,3 +13,9 @@
   # The app requires DATABASE_URL at startup, but has no database models or queries.
   # Remove this line once a database is added and DATABASE_URL is set on the project.
   SKIP_ENV_VALIDATION = "1"
+
+# Turns the Next.js build into the server function, routing and headers Netlify serves.
+# Without it only the raw .next folder is published and every URL is "Page not found".
+# Netlify installs it during the build, so it is not listed in package.json.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
