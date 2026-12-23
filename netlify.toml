@@ -1,0 +1,15 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Next.js (App Router), installed with npm from package-lock.json.
+[build]
+  # The app builds canonical, sitemap and social-share links from NEXT_PUBLIC_APP_URL.
+  # Use the project's own Netlify URL unless that variable is set on the project.
+  # Builds that skip Netlify's automatic install step (agent previews) install first.
+  command = "([ -x node_modules/.bin/next ] || npm ci) && NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL:-$URL} npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # The app requires DATABASE_URL at startup, but has no database models or queries.
+  # Remove this line once a database is added and DATABASE_URL is set on the project.
+  SKIP_ENV_VALIDATION = "1"
